@@ -21,7 +21,7 @@ Upload a PDF, then ask questions. Answers come only from the document, with the 
 6. The response includes the answer, the sources and their scores
 
 ## Design decisions
-- **TF-IDF instead of neural embeddings.** My first version used sentence embeddings (as in my Day 8 and 9 projects), but that needs PyTorch, which is too heavy for a free host with a small memory limit. TF-IDF needs only scikit-learn.
+- **TF-IDF instead of neural embeddings.** My first version used sentence embeddings, but that needs PyTorch, which is too heavy for a free host with a small memory limit. TF-IDF needs only scikit-learn.
 - **The trade-off:** TF-IDF matches words, not meaning. "I want my money back" will not find "refund policy". Broad questions ("what is this about?") and typos return nothing, so the upload response includes the document's top terms as hints.
 - **Two layers against off-topic questions:** a score threshold (0.10), then a grounding prompt. In a small test, "Who won the cricket world cup?" scored 0.083 only because of one shared word ("world"), and the threshold blocked it. At the earlier 0.08 setting, the LLM answered "I could not find this in the document", so the second layer worked.
 - **Threshold calibration:** questions about the document scored 0.112 to 0.156, unrelated ones scored 0.0 to 0.083. The test used a tiny document, so 0.10 is a starting value and not a proven one.
